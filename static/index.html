@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f6f8f6">
+  <title>AI Module MAS · рабочее место преподавателя</title>
+  <link rel="stylesheet" href="/static/app.css">
+  <script src="/static/app.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#workspace">К основному содержимому</a>
+  <header class="topbar">
+    <a class="brand" href="#adaptation" aria-label="AI Module MAS, к адаптации">
+      <span class="brand-mark" aria-hidden="true">M</span>
+      <span><strong>AI Module MAS</strong><small>рабочее место преподавателя</small></span>
+    </a>
+    <div class="service-state"><span class="state-dot" aria-hidden="true"></span><span id="service-status">Подключаемся к локальному сервису</span></div>
+  </header>
+
+  <nav class="primary-nav" aria-label="Разделы">
+    <a href="#adaptation" data-nav="adaptation" aria-current="page">Адаптация</a>
+    <a href="#modules" data-nav="modules">Модули</a>
+    <a href="#materials" data-nav="materials">Материалы и история</a>
+    <a href="#monitoring" data-nav="monitoring">Мониторинг</a>
+    <a href="#settings" data-nav="settings">Настройки</a>
+  </nav>
+
+  <main id="workspace" tabindex="-1">
+    <div id="global-error" class="notice notice-error" role="alert" hidden>
+      <p id="global-error-text"></p><button id="retry-load" class="button button-secondary" type="button">Повторить загрузку</button>
+    </div>
+
+    <section class="view" id="view-adaptation" data-view="adaptation" aria-labelledby="adaptation-title">
+      <div class="page-heading">
+        <div><p class="eyebrow">ПОДГОТОВКА УЧЕБНОГО МАТЕРИАЛА</p><h1 id="adaptation-title">Адаптация занятия</h1><p class="lede">Сверьте предметный контекст, запустите этапы и рассмотрите проект до решения преподавателя.</p></div>
+        <span id="canon-badge" class="badge">Загружаем основу…</span>
+      </div>
+
+      <form id="adaptation-form" class="form-section">
+        <div class="field-row">
+          <label for="profile-select">Профиль направления</label>
+          <select id="profile-select" name="profile" required></select>
+        </div>
+        <div class="inline-create" id="profile-editor" hidden>
+          <div class="field-row"><label for="new-profile-name">Название профиля</label><input id="new-profile-name" autocomplete="organization"></div>
+          <div class="field-row"><label for="new-profile-domain">Предметная область</label><input id="new-profile-domain"></div>
+          <button id="save-profile" class="button button-secondary" type="button">Сохранить профиль</button>
+          <button id="close-profile" class="text-button" type="button">Отмена</button>
+          <p id="profile-error" class="field-error" role="alert" hidden></p>
+        </div>
+        <button id="add-profile" class="text-button" type="button">＋ Добавить профиль</button>
+
+        <div class="field-row"><label for="lesson-select">Занятие</label><select id="lesson-select" name="lesson_id" required></select><p id="lesson-note" class="field-help"></p></div>
+        <div class="field-row"><label for="mode-select">Режим работы</label><select id="mode-select" name="mode"><option value="demo">Офлайн пример · синтетическая фикстура</option><option value="codex">Codex CLI · реальная модель</option><option value="ollama">Ollama · локальная модель</option><option value="api">Совместимый API · настроенная модель</option></select><p id="mode-note" class="field-help">Фикстура показывает интерфейс и не считается ответом модели.</p></div>
+        <fieldset class="source-editor"><legend>Источники и ограничения</legend>
+          <p class="field-help">Добавляйте разрешённые для передачи материалы. Указывайте синтетические файлы, локальные пути или доверенные URL; персональные данные не добавляйте.</p>
+          <div class="field-row"><label for="source-name">Название источника</label><input id="source-name" placeholder="Паспорт набора данных"></div>
+          <div class="field-row"><label for="source-locator">URL или путь к файлу</label><input id="source-locator" placeholder="data/machinery_sample/DATASET.md"></div>
+          <div class="field-row"><label for="source-description">Что содержит источник</label><textarea id="source-description" rows="2"></textarea></div>
+          <div class="field-row"><label for="source-scope">Ограничения и рамки использования</label><input id="source-scope" placeholder="Только искусственные данные; не для реального оборудования"></div>
+          <button id="add-source" class="button button-secondary" type="button">Добавить источник</button>
+          <div id="selected-sources" class="source-list" aria-live="polite"></div>
+          <p id="evidence-error" class="field-error" role="alert" hidden></p>
+        </fieldset>
+        <details class="advanced-source-json"><summary>Дополнительные настройки · raw JSON</summary><div class="field-row"><label for="evidence-input">Переопределить список evidence в JSON</label><textarea id="evidence-input" rows="6" spellcheck="false" placeholder='[{"id":"SRC-1","description":"..."}]'></textarea><p class="field-help">Заполненный JSON используется вместо списка выше. Автоматического перевода ответа модели нет.</p></div></details>
+        <div class="action-row"><button id="start-run" class="button button-primary" type="submit">Запустить агентный цикл</button><span id="provider-note" class="field-help"></span></div>
+      </form>
+
+      <section id="job-panel" class="result-section" aria-labelledby="job-title" hidden>
+        <div class="section-heading"><h2 id="job-title">Ход выполнения</h2><span id="job-kind" class="badge"></span></div>
+        <p id="job-status" role="status" aria-live="polite"></p>
+        <progress id="job-progress" max="100" value="0" aria-label="Прогресс агентного цикла"></progress>
+        <ol id="stage-list" class="stage-list"></ol>
+        <div class="action-row"><button id="cancel-job" class="button button-secondary" type="button" disabled>Отменить задание</button><button id="resume-job" class="button button-secondary" type="button" hidden>Повторить с упавшего этапа</button></div>
+        <p id="job-error" class="field-error" role="alert" hidden></p>
+      </section>
+
+      <section id="result-panel" class="result-section" aria-labelledby="result-title" hidden>
+        <div class="section-heading"><h2 id="result-title">Проект материала</h2><span id="result-state" class="badge"></span></div>
+        <p id="result-origin" class="field-help"></p>
+        <div id="material-content" class="material-content"></div>
+        <details class="technical-details"><summary>Техническая трасса и JSON</summary><pre id="technical-json"></pre></details>
+        <div class="approval-box">
+          <h3>Решение преподавателя</h3><ul id="approval-blockers" class="blocker-list"></ul>
+          <div class="field-row"><label for="decision-notes">Основание решения</label><textarea id="decision-notes" rows="3"></textarea><p id="decision-error" class="field-error" role="alert" hidden></p></div>
+          <div class="action-row"><button id="approve-run" class="button button-primary" type="button" disabled>Утвердить проверенную версию</button><button id="reject-run" class="button button-secondary" type="button">Отклонить</button><button id="revise-run" class="button button-secondary" type="button" hidden>Запросить исправление</button></div>
+        </div>
+        <details class="expert-review-panel"><summary>Независимая экспертная оценка · отдельна от вердикта модели</summary>
+          <p>Оцените каждый критерий от 0 до 4 и обоснуйте оценку. Вес показан у критерия. Эта запись не меняет статус модели и не утверждает материал.</p>
+          <div id="expert-review-fields"></div>
+          <div class="field-row"><label for="expert-conclusion">Итоговое экспертное заключение</label><textarea id="expert-conclusion" rows="3"></textarea></div>
+          <div class="action-row"><button id="save-expert-review" class="button button-secondary" type="button">Сохранить экспертную оценку</button><span id="expert-review-status" role="status" aria-live="polite"></span></div>
+          <div id="saved-expert-review" class="saved-review" hidden></div>
+        </details>
+      </section>
+    </section>
+
+    <section class="view" id="view-modules" data-view="modules" aria-labelledby="modules-title" hidden>
+      <div class="page-heading"><div><p class="eyebrow">ИСХОДНАЯ ОСНОВА</p><h1 id="modules-title">Модуль и компетенции</h1><p class="lede">Загруженная модель проверяется до использования. Свежая установка содержит только самостоятельно созданный синтетический образец.</p></div></div>
+      <div id="module-summary" class="module-summary" aria-live="polite"></div>
+      <section class="form-section"><h2>Импортировать канон преподавателя</h2><p>Выберите машиночитаемый JSON универсального модуля. PDF-файл не отправляется и автоматически не преобразуется. Результат проверки покажет ошибки структуры и соответствий.</p>
+        <div class="field-row"><label for="canon-file">Файл модели JSON</label><input id="canon-file" type="file" accept="application/json,.json"><p id="canon-file-error" class="field-error" role="alert" hidden></p></div>
+        <button id="import-canon" class="button button-primary" type="button" disabled>Проверить и импортировать</button><button id="restore-sample" class="button button-secondary" type="button">Вернуться к синтетическому образцу</button>
+        <p id="canon-result" class="field-help" aria-live="polite"></p>
+      </section>
+      <section class="result-section"><h2>Проверка основы</h2><ul id="module-checks"></ul></section>
+    </section>
+
+    <section class="view" id="view-materials" data-view="materials" aria-labelledby="materials-title" hidden>
+      <div class="page-heading"><div><p class="eyebrow">СОХРАНЁННЫЕ РЕЗУЛЬТАТЫ</p><h1 id="materials-title">Материалы и история</h1><p class="lede">Фикстуры, реальные ответы моделей и решения преподавателя показаны с разными статусами.</p></div></div>
+      <div class="subnav" role="tablist" aria-label="Что просмотреть"><button type="button" role="tab" aria-selected="true" data-list-tab="materials">Материалы</button><button type="button" role="tab" aria-selected="false" data-list-tab="history">История запусков</button></div>
+      <div id="saved-materials" class="list-region"></div><div id="run-history" class="list-region" hidden></div>
+      <p id="materials-empty" class="empty-state" hidden>Пока нет сохранённых результатов. Создайте адаптацию или откройте синтетический пример.</p>
+    </section>
+
+    <section class="view" id="view-monitoring" data-view="monitoring" aria-labelledby="monitoring-title" hidden>
+      <div class="page-heading"><div><p class="eyebrow">ПРЕДЛОЖЕНИЯ ПО ИЗМЕНЕНИЯМ</p><h1 id="monitoring-title">Мониторинг</h1><p class="lede">Изменение источника сначала становится предложением. Оно не заменяет материал и ждёт проверки преподавателя.</p></div></div>
+      <div id="monitoring-list" class="list-region"></div><div id="monitoring-detail" class="monitor-detail" hidden></div>
+      <p id="monitoring-empty" class="empty-state" hidden>Сохранённых изменений нет. Контролируемый синтетический тест появится здесь с явной отметкой эксперимента.</p>
+    </section>
+
+    <section class="view" id="view-settings" data-view="settings" aria-labelledby="settings-title" hidden>
+      <div class="page-heading"><div><p class="eyebrow">ЛОКАЛЬНАЯ КОНФИГУРАЦИЯ</p><h1 id="settings-title">Настройки</h1><p class="lede">Состояние среды без показа секретов. Ключи и токены не отображаются и не сохраняются здесь.</p></div></div>
+      <dl id="settings-list" class="settings-list"></dl>
+      <div class="form-section"><h2>Провайдер</h2><p id="provider-settings"></p><button id="refresh-health" class="button button-secondary" type="button">Обновить состояние</button></div>
+      <div class="notice notice-info"><strong>Безопасность.</strong> Приложение предназначено для localhost. Не публикуйте неаутентифицированный сервер во внешнюю сеть. Текущие системные переменные используются только процессом приложения.</div>
+    </section>
+  </main>
+  <footer><span>AI Module MAS</span><span>Локальный черновик · решение остаётся за преподавателем</span></footer>
+</body>
+</html>

@@ -1,0 +1,5 @@
+Write-Output 'Optional bootstrap checklist only; no cloud calls or purchases are performed.'
+Write-Output '1. Select an approved provider and endpoint yourself.'
+Write-Output '2. Set MAS_API_URL, MAS_MODEL, and (if required) MAS_API_KEY in the process environment.'
+Write-Output '3. Keep the application bound to 127.0.0.1 unless authenticated ingress is configured.'
+Write-Output '4. Run: python -m mas providers'

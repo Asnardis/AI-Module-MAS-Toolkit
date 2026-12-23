@@ -1,0 +1,36 @@
+{
+  "contract_version": "1.0",
+  "run_id": "MY-LESSON-001",
+  "mode": "quality",
+  "canonical": {
+    "module_title": "<название исходного модуля>",
+    "module_version": "<версия утвержденного источника>",
+    "goal": "<точная исходная цель>",
+    "lesson_id": "<ID занятия или пары>",
+    "duration_minutes": 90,
+    "competencies": [
+      {
+        "id": "<исходный ID>",
+        "definition": "<точная формулировка компетенции>"
+      }
+    ]
+  },
+  "profile": "<направление и предмет>",
+  "audience": "<уровень и аудитория>",
+  "constraints": [
+    "<ПО, данные, доступ к сети, бюджет, сроки и безопасность>"
+  ],
+  "evidence": [
+    {
+      "id": "E1",
+      "kind": "canonical",
+      "locator": "<название источника/файл, страница или раздел>",
+      "version_date": null,
+      "summary": "<относящийся к занятию фрагмент>",
+      "state": "supplied"
+    }
+  ],
+  "draft": null,
+  "old": null,
+  "new": null
+}

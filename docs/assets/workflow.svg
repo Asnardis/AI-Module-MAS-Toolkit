@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="382" viewBox="0 0 1200 382" role="img" aria-labelledby="t d">
+<title id="t">Как работает AI Module MAS</title><desc id="d">Предметный профиль, модель учебного модуля и разрешённые источники поступают в последовательность агентных ролей. Критика и повторная проверка ограничены, результат оценивает преподаватель. Данные не утверждаются моделью.</desc>
+<rect width="1200" height="382" rx="16" fill="#F2F6F5"/>
+<g font-family="DejaVu Sans,Arial,sans-serif" fill="#153642">
+<text x="32" y="43" font-size="19" font-weight="700" letter-spacing=".6">ЛОГИКА РАБОТЫ</text>
+<text x="1168" y="43" font-size="13" text-anchor="end" fill="#486370">КОНЦЕПТУАЛЬНАЯ СХЕМА</text>
+<path d="M32 61H1168" stroke="#B6CFCC"/>
+<g>
+ <rect x="32" y="90" width="230" height="220" rx="12" fill="#FFFFFF" stroke="#BCD2D0"/>
+ <text x="51" y="122" font-size="15" font-weight="700" fill="#207D70">01 / ВХОДНЫЕ ДАННЫЕ</text>
+ <text x="51" y="167" font-size="17" font-weight="700">Выбор занятия</text>
+ <text x="51" y="201" font-size="16">Компетенции</text>
+ <text x="51" y="228" font-size="16">Предметный профиль</text>
+ <text x="51" y="255" font-size="16">Источники и рамки</text>
+ <text x="51" y="285" font-size="13" fill="#486370">Модель не изменяется</text>
+</g>
+<g>
+ <rect x="307" y="90" width="590" height="220" rx="12" fill="#FFFFFF" stroke="#BCD2D0"/>
+ <text x="328" y="122" font-size="15" font-weight="700" fill="#207D70">02 / АГЕНТНЫЙ ЦИКЛ</text>
+ <g fill="#E0EFEB" stroke="#BCD2D0">
+  <rect x="329" y="151" width="164" height="48" rx="7"/><rect x="518" y="151" width="164" height="48" rx="7"/><rect x="707" y="151" width="164" height="48" rx="7"/>
+  <rect x="329" y="228" width="164" height="48" rx="7"/><rect x="518" y="228" width="164" height="48" rx="7"/><rect x="707" y="228" width="164" height="48" rx="7"/>
+ </g>
+ <g font-size="16" font-weight="600" text-anchor="middle">
+  <text x="411" y="180">Исследователь</text><text x="600" y="180">Методист</text><text x="789" y="180">Разработчик</text>
+  <text x="411" y="257">Верификатор</text><text x="600" y="257">Редактор</text><text x="789" y="257">Критик</text>
+ </g>
+ <g fill="none" stroke="#326D67" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+ <path d="M493 175H515M505 170L515 175L505 180"/><path d="M682 175H704M694 170L704 175L694 180"/><path d="M789 199V225M784 215L789 225L794 215"/>
+ <path d="M707 252H685M695 247L685 252L695 257"/><path d="M518 252H496M506 247L496 252L506 257"/>
+ </g>
+ <text x="329" y="294" font-size="13" fill="#486370">Структурная проверка + ограниченные повторные исправления</text>
+</g>
+<g>
+ <rect x="945" y="90" width="223" height="220" rx="12" fill="#153642"/>
+ <text x="966" y="122" font-size="15" font-weight="700" fill="#8CE2C2">03 / ВЫХОД</text>
+ <text x="966" y="167" font-size="18" font-weight="700" fill="#FFFFFF">Черновик</text>
+ <text x="966" y="199" font-size="16" fill="#D9E8E8">Материал + источники</text>
+ <text x="966" y="228" font-size="16" fill="#D9E8E8">Замечания проверки</text>
+ <path d="M966 249H1146" stroke="#587984"/><text x="966" y="277" font-size="15" font-weight="700" fill="#8CE2C2">Решение</text><text x="966" y="296" font-size="15" font-weight="700" fill="#8CE2C2">преподавателя</text>
+</g>
+<path d="M262 199H304M294 192L304 199L294 206M897 199H942M932 192L942 199L932 206" stroke="#326D67" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="32" y="346" font-size="15" font-weight="700">Провайдеры:</text><text x="157" y="346" font-size="15" fill="#486370">Codex CLI / Ollama / совместимый API / офлайн-фикстура</text>
+<text x="1168" y="346" font-size="14" text-anchor="end" fill="#486370">Черновик ≠ утверждённый материал</text>
+</g></svg>

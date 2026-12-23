@@ -1,0 +1,29 @@
+{
+  "status": "awaiting_human_review",
+  "mode": "offline_demo_fixture",
+  "approved": false,
+  "baseline_origin": "synthetic_demo",
+  "baseline_version": "synthetic-sample-1",
+  "baseline_sha256": "d3be6e8da313e33345e9f40b792ebbcc71eccd72952ede912bd40ae9c0d9fe31",
+  "code_verification": {
+    "status": "untested",
+    "original_code": {
+      "language": "python",
+      "code": "python data/lab2/reference.py"
+    },
+    "current_code": {
+      "language": "python",
+      "code": "python data/lab2/reference.py"
+    },
+    "original_code_sha256": "5e62f836c1f67f4de9e605e575a911541307c703fe035eaf55b5c18d41e8bbef",
+    "current_code_sha256": "5e62f836c1f67f4de9e605e575a911541307c703fe035eaf55b5c18d41e8bbef",
+    "validated_code_sha256": null,
+    "stdout": "",
+    "stderr": "",
+    "exit_code": null,
+    "runner": null,
+    "deterministic_edits": [],
+    "reason": "No restricted execution evidence is attached to this exact code version."
+  },
+  "note": "Offline fixture only. Raw trace omitted from distribution; regenerate with python -m mas demo."
+}

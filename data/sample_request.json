@@ -1,0 +1,29 @@
+{
+  "profile": "Демонстрационный профиль",
+  "lesson_id": "SYN-LR1",
+  "constraints": [
+    "Использовать только искусственные строки из data/lab2.",
+    "Не делать выводы о реальных людях, организациях или оборудовании.",
+    "Программный пример не должен обращаться к сети."
+  ],
+  "evidence": [
+    {
+      "id": "SYN-DATA-01",
+      "kind": "local_synthetic_dataset",
+      "path": "data/lab2/DATASET.md",
+      "description": "Паспорт самостоятельно созданного набора: 120 искусственных строк, фиксированный seed, без производственных и персональных данных."
+    },
+    {
+      "id": "SYN-DATA-02",
+      "kind": "local_synthetic_dataset",
+      "path": "data/lab2/events.csv",
+      "description": "Искусственные события с event_id, часом и числовыми демонстрационными признаками."
+    },
+    {
+      "id": "SYN-DATA-03",
+      "kind": "local_synthetic_dataset",
+      "path": "data/lab2/asset_context.csv",
+      "description": "Искусственный контекст записей с event_id и вымышленными характеристиками."
+    }
+  ]
+}

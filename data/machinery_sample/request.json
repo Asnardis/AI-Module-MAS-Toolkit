@@ -1,0 +1,16 @@
+{
+  "profile": "Машиностроение · синтетический образец",
+  "lesson_id": "SYN-LR1",
+  "constraints": [
+    "Использовать только два сопровождающих синтетических CSV.",
+    "Не описывать значения как данные реальной машины или производственного процесса.",
+    "Не использовать результат для контроля, ремонта или вывода о состоянии оборудования.",
+    "Сравнить простую базовую модель и LogisticRegression на фиксированном holdout."
+  ],
+  "evidence": [
+    {"id":"MACH-SYN-01","kind":"local_synthetic_dataset","path":"data/machinery_sample/DATASET.md","description":"Паспорт автономного набора: 80 искусственных строк, метка создана учебным правилом, без реальных измерений."},
+    {"id":"MACH-SYN-02","kind":"local_synthetic_dataset","path":"data/machinery_sample/measurements.csv","description":"Искусственные значения вибрации, температуры и нагрузки с sample_id."},
+    {"id":"MACH-SYN-03","kind":"local_synthetic_dataset","path":"data/machinery_sample/components.csv","description":"Искусственный справочник зоны и семейства компонента для one-to-one join."},
+    {"id":"MACH-SYN-04","kind":"local_reference_code","path":"data/machinery_sample/reference.py","description":"Самостоятельно написанный учебный образец: проверка ключей, join и сравнение моделей."}
+  ]
+}

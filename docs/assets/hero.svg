@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="294" viewBox="0 0 1200 294" role="img" aria-labelledby="title description">
+<title id="title">AI Module MAS</title><desc id="description">Учебные материалы, адаптированные ИИ и проверяемые преподавателем. Концептуальные линии связывают учебную модель, предметную область и результат.</desc>
+<rect width="1200" height="294" rx="18" fill="#102D3A"/>
+<path d="M45 42H1155M45 252H1155" stroke="#375865" stroke-width="1"/>
+<g font-family="DejaVu Sans,Arial,sans-serif">
+<circle cx="55" cy="67" r="5" fill="#8CE2C2"/><text x="71" y="72" font-size="14" font-weight="700" letter-spacing="2.1" fill="#A4C0CB">УЧЕБНО-МЕТОДИЧЕСКИЕ МАТЕРИАЛЫ</text>
+<text x="48" y="137" font-size="56" font-weight="700" fill="#FFFFFF" letter-spacing="-2">AI Module MAS</text>
+<text x="50" y="183" font-size="23" fill="#E5F0F1">Предметная адаптация учебных материалов</text>
+<text x="50" y="219" font-size="23" fill="#E5F0F1">с проверкой преподавателем</text>
+<text x="48" y="276" font-size="13" fill="#A4C0CB">ИСТОЧНИКИ · ГЕНЕРАЦИЯ · ВЕРИФИКАЦИЯ</text>
+<g transform="translate(867,76)">
+ <path d="M0 34H58L94 78H146M0 104H58L94 78M146 78H201L240 34M201 78L240 120" stroke="#8CE2C2" fill="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+ <circle cx="0" cy="34" r="8" fill="#8CE2C2"/><circle cx="0" cy="104" r="8" fill="#8CE2C2"/>
+ <rect x="83" y="67" width="22" height="22" rx="4" fill="#8CE2C2"/>
+ <circle cx="146" cy="78" r="11" fill="#102D3A" stroke="#8CE2C2" stroke-width="3"/>
+ <circle cx="240" cy="34" r="8" fill="#8CE2C2"/><circle cx="240" cy="120" r="8" fill="#8CE2C2"/>
+ <text x="0" y="153" font-size="13" fill="#A4C0CB">модель</text><text x="93" y="153" font-size="13" fill="#A4C0CB">процесс</text><text x="197" y="153" font-size="13" fill="#A4C0CB">результат</text>
+</g></g></svg>

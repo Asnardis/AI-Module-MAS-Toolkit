@@ -1,0 +1,71 @@
+{
+  "format_version": "1.0",
+  "description": "Portable instructional workflows, no external code or protected course source",
+  "files": [
+    {
+      "path": "HARNESS.md",
+      "bytes": 7736,
+      "sha256": "ad6ee70b953660e09496a28f7fd398c3d32bb9811f096e05e311e622fb80b4b8"
+    },
+    {
+      "path": "README.md",
+      "bytes": 7757,
+      "sha256": "f6c9e05374f95e3628277e3c438f1c81a93e322acd4be5655b32681fd9362f7d"
+    },
+    {
+      "path": "START_HERE.md",
+      "bytes": 18062,
+      "sha256": "3bf2298f47cb1b7a4ecb4590acda3cd199e1f59b99735db08d3e944e186a7de9"
+    },
+    {
+      "path": "contracts/handoff.schema.json",
+      "bytes": 1994,
+      "sha256": "3cd465bb2bbfaee178cb126e72951034f1b44be9787f35122708abb078fb7f90"
+    },
+    {
+      "path": "contracts/input.schema.json",
+      "bytes": 3419,
+      "sha256": "e3aff88dc87aa4dc17497572946dfdd9c80ec9421bc5123a10229c5b7e7b0a9b"
+    },
+    {
+      "path": "contracts/output.schema.json",
+      "bytes": 24739,
+      "sha256": "c093e847fa933adf8244e8b6e0f34c5f8fb5d4c7db9358afdff23a0979d8de78"
+    },
+    {
+      "path": "contracts/roles.json",
+      "bytes": 4514,
+      "sha256": "7b024f373b59cb55e9274662422a94d8f859f4c17b47932efbd5dc89360d706c"
+    },
+    {
+      "path": "examples/demo_expected.json",
+      "bytes": 8159,
+      "sha256": "fedb193279480e404c418d4f47a6fc0dcd5cd9224d9fea333f7aa78ec987597b"
+    },
+    {
+      "path": "examples/demo_input.json",
+      "bytes": 2113,
+      "sha256": "c491f91bd6b164139932d1a0fb3c36485c50046099a1cd105176c58b5809c0cd"
+    },
+    {
+      "path": "examples/input_template.json",
+      "bytes": 1184,
+      "sha256": "8ed48e9cae180afc085318cea079ef502a16e8c677180ed1d3ca181f108c7b76"
+    },
+    {
+      "path": "harness/AGENTS.md",
+      "bytes": 1054,
+      "sha256": "33761ddf1762955d7b7f54c8360e9b80e7c40d12cb938f34c32701696dea7bc4"
+    },
+    {
+      "path": "harness/ai-module-mas/SKILL.md",
+      "bytes": 1227,
+      "sha256": "4d0d42803f9e15d40b75849cc9e383f0c8e14030c0ca4a33fa6aed15d63e4214"
+    },
+    {
+      "path": "verify_example.py",
+      "bytes": 2037,
+      "sha256": "af7aed26766ddf4b975515ae079882dbefb22b98040abc67de64625c1bed9d05"
+    }
+  ]
+}

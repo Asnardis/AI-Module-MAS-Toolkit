@@ -1,0 +1,31 @@
+{
+  "sample_kind": "self_authored_synthetic_teaching_example",
+  "command": "python reference.py",
+  "python": "3.12.3",
+  "exit_code": 0,
+  "stdout": "majority: precision=0.000 recall=0.000 f1=0.000\nlogistic: precision=1.000 recall=0.625 f1=0.769\njoined_rows=80 unmatched_measurements=0 unmatched_components=0 positives=32\nwarning=synthetic teaching data only; not a machine condition assessment",
+  "stderr": "",
+  "checks": {
+    "exit_code_zero": true,
+    "expected_join_count": true,
+    "zero_unmatched": true,
+    "majority_metrics_present": true,
+    "logistic_metrics_present": true,
+    "synthetic_scope_warning": true
+  },
+  "all_checks_passed": true,
+  "sha256_lf_normalized": {
+    "reference.py": "e9c006a0730b710270bb1482552a21a39c610c745c0b5c7f338f59badd641620",
+    "measurements.csv": "6164e0eba04edaafd35644cc60139acb46dba318e53fe496c86dd179d9fb4229",
+    "components.csv": "21e2385eaa33103695c1d16b03888056a5a6b5aa698ad8275bb200f8dffa6ba9"
+  },
+  "model_verdict": null,
+  "teacher_expert_review": null,
+  "teacher_approval": false,
+  "engineering_review": "A documented code/data/scope inspection by the implementer; not independent human expertise or a methodological approval.",
+  "limits": [
+    "Fully synthetic threshold label; no real machine observations.",
+    "Not validated for industrial inference, diagnostics, safety, maintenance, personnel or operational decisions."
+  ],
+  "recorded_at_utc": "2026-12-23T07:33:17.062513+00:00"
+}

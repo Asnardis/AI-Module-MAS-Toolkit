@@ -1,0 +1,59 @@
+{
+  "contract_version": "1.0",
+  "run_id": "DEMO-ENERGY-01",
+  "mode": "fast",
+  "canonical": {
+    "module_title": "Практикум по анализу данных",
+    "module_version": "DEMO-1",
+    "goal": "Обосновать простой анализ агрегированных искусственных измерений",
+    "lesson_id": "DEMO-A",
+    "duration_minutes": 45,
+    "competencies": [
+      {
+        "id": "D1",
+        "definition": "Объединять две таблицы по ID"
+      },
+      {
+        "id": "D2",
+        "definition": "Вычислять среднее и объяснять ограниченность вывода"
+      }
+    ]
+  },
+  "profile": "Энергетика (искусственные данные)",
+  "audience": "Начинающие студенты",
+  "constraints": [
+    "45 минут",
+    "Офлайн",
+    "Электронная таблица; код не требуется",
+    "Только искусственные данные, без подключения к реальным объектам"
+  ],
+  "evidence": [
+    {
+      "id": "E1",
+      "kind": "local_synthetic",
+      "locator": "Таблица 1 демонстрационного примера",
+      "version_date": "DEMO-1",
+      "summary": "sample_id,zone: A1,A; A2,A; B1,B; B2,B.",
+      "state": "supplied"
+    },
+    {
+      "id": "E2",
+      "kind": "local_synthetic",
+      "locator": "Таблица 2 демонстрационного примера",
+      "version_date": "DEMO-1",
+      "summary": "sample_id,usage: A1,8; A2,12; B1,10; B2,14. Условные единицы.",
+      "state": "supplied"
+    },
+    {
+      "id": "E3",
+      "kind": "user_input",
+      "locator": "Условия демонстрационного примера",
+      "version_date": null,
+      "summary": "45 минут, офлайн, без реального оборудования и личных данных. Электронная таблица.",
+      "state": "supplied"
+    }
+  ],
+  "draft": null,
+  "old": null,
+  "new": null
+}

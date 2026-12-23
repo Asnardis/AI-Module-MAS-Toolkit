@@ -1,0 +1,35 @@
+{
+  "classification": "experimental_synthetic",
+  "source_id": "self-authored-controlled-change",
+  "source_url": null,
+  "captured_at": "2000-01-01T00:00:00Z",
+  "old_sha256": "synthetic-baseline-v1",
+  "new_sha256": "synthetic-baseline-v2",
+  "changed": true,
+  "significant": true,
+  "impact": [
+    {
+      "material_id": "synthetic_sample",
+      "title": "Учебный пример: анализ искусственных измерений",
+      "matched_terms": [
+        "event_id",
+        "LogisticRegression"
+      ]
+    }
+  ],
+  "diff": "--- synthetic baseline v1\n+++ synthetic baseline v2\n+EXPERIMENTAL ONLY: the fictional dataset adds an optional sensor_quality field.\n",
+  "update_proposal": {
+    "status": "draft_only",
+    "rationale": "A predeclared synthetic change touches one term named by the sample material. No public or institutional source changed.",
+    "suggested_actions": [
+      "Explain how the added field is represented in the fictional source.",
+      "Keep the field out of model features until its meaning and leakage risks are discussed.",
+      "Ask a teacher to review the update before replacing any material."
+    ]
+  },
+  "limitations": [
+    "Controlled synthetic test only; not a public-source monitoring result.",
+    "The identifiers are deterministic labels, not cryptographic hashes.",
+    "Timestamp is an illustrative synthetic placeholder, not actual capture time."
+  ]
+}
